@@ -1,4 +1,5 @@
 ---
+import PlaceDirectory from './PlaceDirectory.astro';
 import Base from '../layouts/Base.astro';
 import { SITE, RATING } from '../lib/site';
 import { GROUP_LABELS, topicsByGroup, type TopicGroup } from '../data/topics';
@@ -61,6 +62,7 @@ const topics = topicsByGroup(group);
       ))}
     </div>
 
+    {group === "alrededores" && <PlaceDirectory />}
     <section style="background:#fffdf8;border:1px solid #183d2a18;border-radius:20px;padding:24px;margin-top:36px">
       <h2 style="font-family:Georgia,serif;font-size:1.4rem;margin:.2rem 0 .6rem">Fuentes y metodología</h2>
       <p style="color:#33473c;font-size:.95rem">La información se contrasta con materiales públicos de la Municipalidad Provincial de Maynas, el Gobierno Regional de Loreto y las instituciones nacionales de turismo del Perú. La valoración {RATING.value.toFixed(1)}/5 y {RATING.count.toLocaleString('es-PE')} opiniones proceden de Google Maps, consultado {RATING.asOf}; confirma horarios y condiciones directamente con cada fuente. Este sitio es una guía independiente de visitantes y no está afiliado a ninguna entidad oficial.</p>

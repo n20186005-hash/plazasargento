@@ -2,7 +2,7 @@
 import '../styles/global.css';
 const { title, description, image='/images/plaza-sargento-lores.jpg', imageAlt='Fotografía real de la Plaza Sargento Lores en Iquitos (2022)', noindex=false } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const ogImage = Astro.site ? new URL(image, Astro.site).href : image;
+const ogImage = !image ? undefined : Astro.site ? new URL(image, Astro.site).href : image;
 ---
 <!doctype html>
 <html lang="es-PE">
@@ -19,13 +19,13 @@ const ogImage = Astro.site ? new URL(image, Astro.site).href : image;
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   {canonical && <meta property="og:url" content={canonical} />}
-  <meta property="og:image" content={ogImage} />
-  <meta property="og:image:alt" content={imageAlt} />
-  <meta name="twitter:card" content="summary_large_image" />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  {ogImage && <meta property="og:image:alt" content={imageAlt} />}
+  <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={ogImage} />
-  <meta name="twitter:image:alt" content={imageAlt} />
+  {ogImage && <meta name="twitter:image" content={ogImage} />}
+  {ogImage && <meta name="twitter:image:alt" content={imageAlt} />}
   <meta name="theme-color" content="#173f2c" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

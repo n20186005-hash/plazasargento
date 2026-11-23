@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import WeatherSection from '../components/WeatherSection.astro';
+import PlaceDirectory from '../components/PlaceDirectory.astro';
 import TopicLinks from '../components/TopicLinks.astro';
 const pageTitle = 'Plaza Sargento Lores en Iquitos: historia, mapa y qué ver';
 const description = 'Descubre la Plaza Sargento Lores de Iquitos: cómo llegar, quién fue Fernando Lores, qué visitar cerca y rutas a pie por el centro histórico.';
@@ -49,8 +50,8 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
 <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 <header><div class="container nav">
   <a class="brand" href="#inicio" aria-label="Plaza Sargento - Inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#f2c35f"/><path d="M16 43c7-17 13-26 16-26s9 9 16 26" fill="none" stroke="#173f2c" stroke-width="5" stroke-linecap="round"/><path d="M21 38h22" stroke="#173f2c" stroke-width="5" stroke-linecap="round"/></svg><span>Plaza Sargento</span></a>
-  <nav class="navlinks" aria-label="Navegación principal"><a href="#historia">Historia</a><a href="#visita">Visita</a><a href="#llegar">Cómo llegar</a><a href="#clima">Clima</a><a href="#servicios">Servicios</a><a href="#temporada">Temporada</a><a href="#itinerarios">Rutas</a><a href="#mapa">Mapa</a><a href="#faq">Preguntas</a></nav>
-<details class="mobile-nav"><summary>Menú</summary><nav aria-label="Navegación móvil"><a href="#historia">Historia</a><a href="#visita">Visita</a><a href="#llegar">Cómo llegar</a><a href="#clima">Clima</a><a href="#servicios">Servicios</a><a href="#temporada">Temporada</a><a href="#itinerarios">Rutas</a><a href="#mapa">Mapa</a><a href="#faq">Preguntas</a></nav></details>
+  <nav class="navlinks" aria-label="Navegación principal"><a href="#historia">Historia</a><a href="#visita">Visita</a><a href="#llegar">Cómo llegar</a><a href="#clima">Clima</a><a href="#servicios">Servicios</a><a href="#temporada">Temporada</a><a href="#itinerarios">Rutas</a><a href="#lugares">Alrededores</a><a href="#mapa">Mapa</a><a href="#faq">Preguntas</a></nav>
+<details class="mobile-nav"><summary>Menú</summary><nav aria-label="Navegación móvil"><a href="#historia">Historia</a><a href="#visita">Visita</a><a href="#llegar">Cómo llegar</a><a href="#clima">Clima</a><a href="#servicios">Servicios</a><a href="#temporada">Temporada</a><a href="#itinerarios">Rutas</a><a href="#lugares">Alrededores</a><a href="#mapa">Mapa</a><a href="#faq">Preguntas</a></nav></details>
 </div></header>
 <main>
 <section class="hero" id="inicio"><div class="container hero-inner">
@@ -133,6 +134,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
 <section class="section faq" id="faq" style="background:#e8f0e9"><div class="container" style="max-width:900px"><div class="eyebrow">FAQ</div><h2>Preguntas frecuentes</h2>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}<p class="fine">La valoración 4,1/5 y el recuento de 4.272 opiniones proceden de Google Maps, consultado el 1 de noviembre de 2026 (UTC); son datos de terceros que pueden cambiar.</p></div></section>
 
 <section class="section"><div class="container grid-2"><div><div class="eyebrow">Fuentes y metodología</div><h2>Fuentes para preparar tu visita</h2><p class="lead">La dirección y valoración proceden de la ficha de Maps fechada. La municipalidad aporta el contexto cívico y el anuncio histórico de WIFREE; la fuente del Ejército explica la biografía de Fernando Lores Tenazoa. Consulta avisos municipales para una actividad concreta.</p></div><div class="card"><h3>Fuentes públicas · consulta 1 nov 2026 UTC</h3><ul><li><a href="https://ete.edu.pe/sgto-2do-fernando-lores-tenazoa/">Instituto del Ejército · Fernando Lores Tenazoa</a></li><li><a href="https://www.gob.pe/institucion/munimaynas/noticias/981913-plaza-sargento-lores-ya-tiene-internet-gratis-las-24-horas">Maynas · anuncio WIFREE de 2024</a></li><li><a href="https://www.gob.pe/institucion/munimaynas" rel="external">Municipalidad Provincial de Maynas</a></li><li><a href="https://www.gob.pe/institucion/regionloreto" rel="external">Gobierno Regional de Loreto / autoridad regional de turismo</a></li><li><a href="https://www.gob.pe/mincetur" rel="external">Ministerio de Comercio Exterior y Turismo del Perú</a></li><li><a href="https://www.peru.travel/" rel="external">PROMPERÚ – portal oficial de turismo</a></li><li><a href="https://www.gob.pe/institucion/contraloria/noticias/496352-318-2018-cg-contraloria-advierte-deficiencias-en-la-obra-de-mejoramiento-de-la-plaza-sargento-lores-de-iquitos" rel="external">Contraloría: obra de mejoramiento de la plaza</a></li></ul></div></div></section>
+<PlaceDirectory />
 <TopicLinks />
 
 </main>

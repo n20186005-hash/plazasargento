@@ -2,7 +2,7 @@
 import TopicPage from '../components/TopicPage.astro';
 import { TOPICS, getTopic } from '../data/topics';
 
-export const dynamicParams = false;
+export const prerender = true;
 
 export function getStaticPaths() {
   return TOPICS.map((t) => ({ params: { topic: t.slug } }));

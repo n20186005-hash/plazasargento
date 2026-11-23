@@ -1,0 +1,51 @@
+{
+  "ex-hotel-palace": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Ex-Hotel_Palace_de_Iquitos_2014.jpg/960px-Ex-Hotel_Palace_de_Iquitos_2014.jpg",
+    "credit": "Allen Sheffield",
+    "source": "https://commons.wikimedia.org/wiki/File:Ex-Hotel_Palace_de_Iquitos_2014.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "casa-fitzcarrald": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/C052_Casa_de_Fitzcarrald_1.jpg/960px-C052_Casa_de_Fitzcarrald_1.jpg",
+    "credit": "EdwinJs",
+    "source": "https://commons.wikimedia.org/wiki/File:C052_Casa_de_Fitzcarrald_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "casa-luis-e-morey": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Casa_Morey_-_Iquitos_%282%29.jpg/960px-Casa_Morey_-_Iquitos_%282%29.jpg",
+    "credit": "Mayimbú",
+    "source": "https://commons.wikimedia.org/wiki/File:Casa_Morey_-_Iquitos_(2).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "casa-cohen": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Casa_Cohen.JPG/960px-Casa_Cohen.JPG",
+    "credit": "Bettyreategui",
+    "source": "https://commons.wikimedia.org/wiki/File:Casa_Cohen.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "barco-museo-ayapua": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Ayapua.jpg/960px-Ayapua.jpg",
+    "credit": "Peje suizo",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayapua.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "pasaje-paquito": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Pasaje_Paquito_en_Iquitos.jpg/960px-Pasaje_Paquito_en_Iquitos.jpg",
+    "credit": "LLs",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasaje_Paquito_en_Iquitos.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mercado-de-belen": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Belen_market%2C_pasaje_Paquito_-_6745149793.jpg",
+    "credit": "Suedehead",
+    "source": "https://commons.wikimedia.org/wiki/File:Belen_market,_pasaje_Paquito_-_6745149793.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
+}

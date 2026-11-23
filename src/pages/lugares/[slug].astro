@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import places from '../../data/places.json';
+import photos from '../../data/place-photos.json';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return places.map(place => ({params: {slug: place.slug}, props: {place}}));
+}
+const {place} = Astro.props;
+type Photo = {url: string; credit: string; source: string; license: string; licenseUrl:string};
+const image = (photos as Record<string, Photo>)[place.slug];
+const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + ', ' + place.address + ', Perú');
+const related = places.filter(other => other.area === place.area && other.slug !== place.slug).slice(0,3);
+const guide = 'https://cdn.www.gob.pe/uploads/document/file/5534863/4924211-guia-del-viajero-loreto-espanol.pdf?v=1702306691';
+const iiap = 'https://terra.iiap.gob.pe/assets/files/micro/zee_iquitos_nauta/14_Potencial_Turistico.pdf';
+const source = place.slug === 'reserva-nacional-pacaya-samiria' || place.slug === 'reserva-nacional-allpahuayo-mishana'
+  ? 'https://visitaareasnaturales.sernanp.gob.pe/anps/' + place.slug + '/'
+  : place.slug === 'estacion-biologica-jose-alvarez-alonso' ? 'https://iiap.gob.pe/web/ci-allpahuayo.aspx'
+  : place.area === 'Belén y el Itaya' || place.slug.startsWith('confluencia') ? iiap : guide;
+const contextSource = source === guide ? 'PROMPERÚ · Guía práctica de Loreto' : source === iiap ? 'IIAP · Circuitos de Iquitos y Nauta' : source.includes('sernanp') ? 'SERNANP · Información de visita' : 'IIAP · Estación biológica';
+const title = place.name + ' · Guía de visita desde Iquitos';
+const schema = {'@context':'https://schema.org','@type':'TouristAttraction',name:place.name,description:place.context,url:new URL(Astro.url.pathname,Astro.site).href,hasMap:maps,address:{'@type':'PostalAddress',addressCountry:'PE',addressRegion:'Loreto',streetAddress:place.address}};
+---
+<Base title={title} description={place.context} image={image?.url || ''} imageAlt={image ? place.name : ''}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  <header class="place-header"><nav class="container nav" aria-label="Navegación principal">
+    <a class="brand" href="/">Plaza Sargento Lores</a><a href="/#lugares">Lugares de Loreto</a>
+  </nav></header>
+  <main>
+    <section class="intro"><div class="container intro-grid"><div>
+      <p class="eyebrow">{place.area}</p><h1>{place.name}</h1><p class="lead">{place.context}</p>
+      <a class="btn btn-primary" href={maps}>Ver {place.name} en el mapa</a>
+    </div>
+    {image ? <figure><img src={image.url} alt={place.name} width="720" height="480"/><figcaption><a href={image.source}>{image.credit}</a> · <a href={image.licenseUrl}>{image.license}</a></figcaption></figure>
+       : <aside class="map-card"><h2>Referencia en el mapa</h2><p>{place.address}</p><a href={maps}>Consultar mapa y fotografías del lugar</a></aside>}
+    </div></section>
+    <div class="container detail">
+      <section><h2>Gestión y acceso</h2><p>{place.management}</p></section>
+      <section class="card"><h2>Cómo llegar y recorrer el lugar</h2><p>{place.route}</p><p><strong>Referencia de llegada</strong><br/>{place.address}</p></section>
+      <section><h2>Antes de la visita</h2><details open><summary>{place.question}</summary><p>{place.tip}</p></details><p><a href={source}>{contextSource}</a></p></section>
+      {related.length > 0 && <section><h2>Continúa por {place.area.toLowerCase()}</h2><ul>{related.map(other => <li><a href={`/lugares/${other.slug}/`}>{other.name}</a></li>)}</ul></section>}
+    </div>
+  </main>
+  <footer><nav class="container foot" aria-label="Información del sitio"><a href="/#lugares">Todos los lugares</a><a href="/privacidad/">Privacidad</a><a href="/terminos/">Términos</a><a href="/cookies/">Cookies</a></nav></footer>
+</Base>
+<style>
+.place-header {position:static;background:var(--jungle);color:white}
+.intro {background:var(--mint);padding:clamp(2.5rem,7vw,6rem) 0}
+.intro-grid {display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+h1 {font: bold clamp(2.6rem,6vw,5.2rem)/1 Georgia,serif;margin:.5rem 0 1rem}
+.intro .btn {margin-top:1.5rem}.map-card,figure {background:var(--white);border-radius:1.5rem;overflow:hidden}.map-card {padding:2rem;border-left:6px solid var(--leaf)}
+figure img {width:100%;height:auto;max-height:22rem;object-fit:contain}.map-card h2,h2 {font-size:clamp(1.55rem,3vw,2.3rem)}
+figcaption {padding:.5rem 1rem;font-size:.85rem}
+.detail {max-width:850px;padding:2.5rem 0}.detail section {margin:1rem 0 2.5rem}.detail p {margin:.8rem 0}
+.detail a,figcaption a,.map-card a {text-decoration:underline;text-underline-offset:.2em}
+details {margin:1rem 0}summary{cursor:pointer;font-weight:bold}.foot {display:flex;flex-wrap:wrap;gap:1.2rem;padding:2rem 0}
+@media(max-width:700px){.intro-grid {grid-template-columns:1fr}.place-header .nav {gap:1rem}.map-card {padding:1.4rem}}
+</style>

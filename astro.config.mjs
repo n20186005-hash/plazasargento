@@ -11,7 +11,7 @@ export default defineConfig({
   output: 'server',
   trailingSlash: 'always',
   session: false,
-  adapter: cloudflare({ imageService: 'passthrough' }),
-  integrations: site ? [sitemap({ filter: page => !page.includes('/404') })] : [],
+  adapter: cloudflare({ imageService: 'passthrough', prerenderEnvironment: 'node' }),
+  integrations: site ? [sitemap({ customPages: ['/', '/historia/', '/visita/', '/comer/', '/rutas/', '/alrededores/', '/privacidad/', '/terminos/', '/cookies/'].map(path => site + path), filter: page => !page.includes('/404') })] : [],
   vite: { plugins: [tailwindcss()] }
 });
